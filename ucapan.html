@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Selamat Atas Gelar Barunya</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+       body {
+    min-height: 100vh;
+    background: linear-gradient(120deg, #1e1e2f, #2c2c44, #3a2f2f);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    color: #fff;
+    overflow-y: auto;
+}
+
+
+        /* Background glow */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.15), transparent 70%);
+            top: -150px;
+            left: -150px;
+            filter: blur(60px);
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,180,180,0.15), transparent 70%);
+            bottom: -150px;
+            right: -150px;
+            filter: blur(60px);
+        }
+
+        .glass-card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 650px;
+            padding: 40px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+            animation: fadeUp 1s ease;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.5px;
+        }
+
+        p {
+            color: rgba(255,255,255,0.85);
+        }
+
+        .btn-next {
+            margin-top: 30px;
+            padding: 12px 34px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ffffff, #dcdcdc);
+            color: #111;
+            font-weight: 500;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255,255,255,0.3);
+        }
+
+        img {
+            width: 100%;
+            border-radius: 18px;
+            margin: 28px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+            animation: zoomFade 1.2s ease;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomFade {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE 1 -->
+    <div class="glass-card text-center" id="page1">
+        <h1 class="mb-4">Untuk Mu Dek</h1>
+
+        <p class="fs-5">
+            ini bukan tentang keramaian,  
+            tapi tentang satu proses panjang  
+            yang akhirnya selesai.
+        </p>
+
+        <p class="mt-3">
+            Kamu sampai di titik ini  
+            tanpa perlu banyak penjelasan.
+        </p>
+
+        <button class="btn btn-next" onclick="nextPage()">Lanjut</button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="glass-card text-center hidden" id="page2">
+        <h2 class="mb-3">Selamat Wisuda </h2>
+ <h2 class="mb-3">Vera Hanisa </h2>
+        <img src="veraimg.jpeg" alt="Foto Wisuda">
+
+        <p class="fs-5">
+            Selamat atas apa yang kamu capai.  
+            Ini bukan hasil keberuntungan,  
+            tapi dari keputusan untuk terus berjalan.
+        </p>
+
+        <p>
+            Tidak semua orang mampu sampai sejauh ini  
+            dengan caranya sendiri.
+        </p>
+
+        <p class="mt-3">
+            Semoga langkah berikutnya  
+            tetap setenang keyakinanmu.
+        </p>
+
+        <div class="mt-4 text-light opacity-75">
+            — jangan nikah dulu ya dek, tunggu abang haha
+        </div>
+    </div>
+
+    <script>
+        function nextPage() {
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
